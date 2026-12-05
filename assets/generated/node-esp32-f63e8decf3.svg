@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="38" viewBox="0 0 760 38" role="img" aria-label="ESP32，嵌入式，ESP32 语音灯。">
+
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif; }
+    .row { fill: #131b28; }
+    .name { fill: #e3eafb; }
+    .branch { stroke: #52647f; fill: none; stroke-width: 1.4; }
+    .node { fill: #8dace8; }
+    .group-label { fill: #9db7ec; }
+    .arrow { stroke: #8dace8; fill: none; }
+    .description, .status { fill: #a1adbf; }
+    @media (prefers-color-scheme: light) {
+      .row { fill: #f4f7fc; }
+      .name { fill: #27364d; }
+      .branch { stroke: #a6b7d0; }
+      .node, .group-label { fill: #3865b3; }
+      .arrow { stroke: #3865b3; }
+      .description, .status { fill: #607087; }
+    }
+  </style>
+
+  <path class="branch" d=" M42 0V19.0H57 "/>
+  <rect class="row" x="57" y="1" width="702" height="36" rx="7"/>
+  <text class="name" x="67" y="24" font-size="16" font-weight="600">ESP32</text>
+  <text class="description" x="315" y="24" font-size="13">ESP32 语音灯。</text>
+  <text class="status" x="726" y="24" text-anchor="end" font-size="12">私有仓库</text>
+  <path class="arrow" d="M740 12h9v9 M749 12l-11 11" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
