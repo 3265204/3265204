@@ -1,0 +1,61 @@
+{
+  "projects": [
+    {
+      "id": "obsidian",
+      "name": "Obsidian Inline Predict",
+      "category": "插件 · Obsidian",
+      "description": ["基于笔记上下文的 Markdown 行内 AI 补全。"],
+      "url": "https://github.com/3265204/obsidian-inline-predict"
+    },
+    {
+      "id": "astrbot",
+      "name": "AstrBot Webhook Receiver",
+      "category": "插件 · AstrBot",
+      "description": ["AstrBot 的 Webhook 接收插件。"],
+      "url": "https://github.com/3265204/astrbot_plugin_webhook_receiver"
+    },
+    {
+      "id": "vtype",
+      "name": "vtype-linux",
+      "category": "Linux 桌面",
+      "description": ["Fcitx5 微信输入法，支持中英文自动空格。"],
+      "url": "https://github.com/3265204/vtype-linux/tree/feat/auto-spacing"
+    },
+    {
+      "id": "android",
+      "name": "Android Native Explorer",
+      "category": "Android",
+      "description": ["Kotlin 编写的 Android 原生文件管理器。"],
+      "url": "https://github.com/3265204/AndroidNativeExplorer"
+    },
+    {
+      "id": "esp32",
+      "name": "ESP32",
+      "category": "嵌入式",
+      "description": ["ESP32 语音灯。"],
+      "status": "私有仓库",
+      "url": "https://github.com/3265204/esp32"
+    },
+    {
+      "id": "arch",
+      "name": "arch-dotfiles",
+      "category": "Linux 桌面",
+      "description": ["Arch Linux + KDE Plasma 配置。"],
+      "status": "整理中"
+    },
+    {
+      "id": "wallpaper",
+      "name": "kde-wallpaper",
+      "category": "Linux 桌面",
+      "description": ["KDE 动态壁纸、Material You 取色", "和轮播守护。"],
+      "status": "整理中"
+    }
+  ],
+  "archived": [
+    {"category": "Linux 外设", "name": "nuphy-linux", "url": "https://github.com/3265204/nuphy-linux"},
+    {"category": "AstrBot 插件", "name": "astrbot_plugin_mail_notify", "url": "https://github.com/3265204/astrbot_plugin_mail_notify"},
+    {"category": "明日方舟", "name": "MaaAssistantArknights", "url": "https://github.com/3265204/MaaAssistantArknights"},
+    {"category": "明日方舟", "name": "MAA-Meow", "url": "https://github.com/3265204/MAA-Meow"},
+    {"category": "开源学习", "name": "first-contributions", "url": "https://github.com/3265204/first-contributions"}
+  ]
+}
