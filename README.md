@@ -1,4 +1,7 @@
-<p align="center"><img width="960" alt="项目" src="./assets/banner.svg"></p>
+<p align="center"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/banner-static.svg">
+  <img width="960" alt="项目" src="./assets/banner.svg">
+</picture></p>
 
 <p align="center">
   <a href="https://github.com/3265204/obsidian-inline-predict"><img width="380" alt="Obsidian Inline Predict · 插件 · Obsidian · 基于笔记上下文的 Markdown 行内 AI 补全。" src="./assets/obsidian.svg"></a>

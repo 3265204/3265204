@@ -14,7 +14,7 @@ ASSETS = ROOT / "assets"
 FONT = "-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
 
 
-def particle_banner():
+def particle_banner(animated=True):
     """Compose three gently breathing orbital bands in a self-contained SVG."""
     rng = random.Random(3265204)
     palettes = ["#9cc5ff", "#b0a1fa", "#e0edff", "#70c6ee"]
@@ -38,6 +38,16 @@ def particle_banner():
                 dots.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{size * 3:.1f}" fill="{color}" opacity=".09"/>')
             dots.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{size:.1f}" fill="{color}" opacity="{opacity:.2f}"/>')
         layers.append(f'<g class="orbit orbit-{layer}">' + "".join(dots) + "</g>")
+    animation = """  <style>
+    .orbit { transform-origin: 661px 139px; animation: breathe 8s ease-in-out infinite alternate; }
+    .orbit-1 { animation-delay: -3s; animation-duration: 11s; }
+    .orbit-2 { animation-delay: -5s; animation-duration: 14s; }
+    @keyframes breathe {
+      from { transform: scale(.965) rotate(-2deg); opacity: .78; }
+      to { transform: scale(1.035) rotate(3deg); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { .orbit { animation: none; } }
+  </style>""" if animated else ""
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="960" height="258" viewBox="0 0 960 258" role="img" aria-label="项目">
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
@@ -48,16 +58,7 @@ def particle_banner():
     </radialGradient>
     <clipPath id="clip"><rect width="960" height="258" rx="24"/></clipPath>
   </defs>
-  <style>
-    .orbit {{ transform-origin: 661px 139px; animation: breathe 8s ease-in-out infinite alternate; }}
-    .orbit-1 {{ animation-delay: -3s; animation-duration: 11s; }}
-    .orbit-2 {{ animation-delay: -5s; animation-duration: 14s; }}
-    @keyframes breathe {{
-      from {{ transform: scale(.965) rotate(-2deg); opacity: .78; }}
-      to {{ transform: scale(1.035) rotate(3deg); opacity: 1; }}
-    }}
-    @media (prefers-reduced-motion: reduce) {{ .orbit {{ animation: none; }} }}
-  </style>
+{animation}
   <g clip-path="url(#clip)">
     <rect width="960" height="258" fill="url(#background)"/>
     <rect width="960" height="258" fill="url(#glow)"/>
@@ -129,7 +130,10 @@ def card_markup(project):
 def render_readme(data):
     # Fixed card width allows the browser to wrap automatically on narrow screens.
     lines = [
-        '<p align="center"><img width="960" alt="项目" src="./assets/banner.svg"></p>',
+        '<p align="center"><picture>',
+        '  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/banner-static.svg">',
+        '  <img width="960" alt="项目" src="./assets/banner.svg">',
+        '</picture></p>',
         "",
     ]
     projects = data["projects"]
@@ -155,6 +159,7 @@ def main():
     data = json.loads((ROOT / "projects.json").read_text(encoding="utf-8"))
     ASSETS.mkdir(exist_ok=True)
     (ASSETS / "banner.svg").write_text(particle_banner(), encoding="utf-8")
+    (ASSETS / "banner-static.svg").write_text(particle_banner(animated=False), encoding="utf-8")
     for project in data["projects"]:
         svg = "\n".join(line.rstrip() for line in project_card(project).splitlines()) + "\n"
         (ASSETS / f'{project["id"]}.svg').write_text(svg, encoding="utf-8")
