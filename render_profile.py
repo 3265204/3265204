@@ -140,7 +140,7 @@ def project_card(project, has_next_project, has_next_group):
 
 
 def card_markup(project):
-    card_path = f'./assets/{project["id"]}.svg'
+    card_path = f'./assets/tree-{project["id"]}.svg'
     detail = " ".join(project["description"])
     status = f'，{project["status"]}' if project.get("status") else ""
     alt = escape(f'{project["name"]} · {project["category"]}{status} · {detail}', quote=True)
@@ -190,7 +190,7 @@ def render_group_assets(groups):
         write_svg(f'group-{group["id"]}.svg', group_header(group, has_next_group))
         projects = group["projects"]
         for project_index, project in enumerate(projects):
-            write_svg(f'{project["id"]}.svg', project_card(project, project_index < len(projects) - 1, has_next_group))
+            write_svg(f'tree-{project["id"]}.svg', project_card(project, project_index < len(projects) - 1, has_next_group))
 
 
 def main():
