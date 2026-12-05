@@ -69,46 +69,70 @@ def particle_banner(animated=True):
 '''
 
 
-def project_card(project):
-    """Create a theme-aware card with fixed, readable typography."""
-    name = escape(project["name"])
-    category = escape(project["category"])
-    status = project.get("status")
-    descriptions = project["description"]
-    description_elements = "".join(
-        f'<text class="description" x="35" y="{154 + index * 32}" font-size="26">{escape(line)}</text>'
-        for index, line in enumerate(descriptions)
-    )
-    status_text = (
-        f'<text class="status" x="720" y="52" text-anchor="end" font-size="22">{escape(status)}</text>'
-        if status else ""
-    )
-    arrow = (
-        '<path class="arrow" d="M695 92h21v21 M716 92l-23 23" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
-        if project.get("url") else ""
-    )
-    aria = escape(f'{project["name"]}，{project["category"]}，{"".join(descriptions)}', quote=True)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="760" height="232" viewBox="0 0 760 232" role="img" aria-label="{aria}">
+TREE_STYLE = f"""
   <style>
     text {{ font-family: {FONT}; }}
     .background {{ fill: #101b2e; stroke: #2a3b56; }}
     .name {{ fill: #edf3ff; }}
-    .category, .arrow {{ fill: #92b4ff; stroke: #92b4ff; }}
-    .category {{ stroke: none; }}
-    .arrow {{ fill: none; }}
+    .branch {{ stroke: #496187; fill: none; stroke-width: 2; }}
+    .node, .group-label {{ fill: #92b4ff; }}
+    .arrow {{ stroke: #92b4ff; fill: none; }}
     .description, .status {{ fill: #a9b9d1; }}
     @media (prefers-color-scheme: light) {{
-      .background {{ fill: #f7f9ff; stroke: #e1e8f5; }}
+      .background {{ fill: #f7f9ff; stroke: #e0e7f1; }}
       .name {{ fill: #202b45; }}
-      .category {{ fill: #315fd5; }}
+      .branch {{ stroke: #a0b6d8; }}
+      .node, .group-label {{ fill: #315fd5; }}
       .arrow {{ stroke: #315fd5; }}
-      .description, .status {{ fill: #596980; }}
+      .description, .status {{ fill: #53637c; }}
     }}
   </style>
-  <rect class="background" x="1" y="1" width="758" height="230" rx="25" stroke-width="2"/>
-  <text class="category" x="35" y="52" font-size="23" font-weight="600">{category}</text>
+"""
+
+
+def group_header(group, has_next_group):
+    """Draw a branch from the main trunk to the functional category."""
+    height = 57
+    trunk_end = height if has_next_group else 28
+    name = escape(group["name"])
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="760" height="{height}" viewBox="0 0 760 {height}" role="img" aria-label="{name}">
+{TREE_STYLE}
+  <path class="branch" d="M24 0V{trunk_end} M24 28H75V{height}"/>
+  <circle class="node" cx="75" cy="28" r="5"/>
+  <text class="group-label" x="96" y="38" font-size="28" font-weight="650">{name}</text>
+</svg>
+'''
+
+
+def project_card(project, has_next_project, has_next_group):
+    """Render one clickable leaf, continuing only the branches that follow it."""
+    name = escape(project["name"])
+    status = project.get("status")
+    descriptions = project["description"]
+    height = 123 + 30 * (len(descriptions) - 1)
+    center_y = height / 2
+    description_elements = "".join(
+        f'<text class="description" x="129" y="{85 + index * 30}" font-size="24">{escape(line)}</text>'
+        for index, line in enumerate(descriptions)
+    )
+    status_text = (
+        f'<text class="status" x="730" y="28" text-anchor="end" font-size="20">{escape(status)}</text>'
+        if status else ""
+    )
+    arrow = (
+        '<path class="arrow" d="M711 45h19v19 M730 45l-21 21" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
+        if project.get("url") else ""
+    )
+    main_trunk = f'M24 0V{height}' if has_next_group else ""
+    child_trunk = f'M75 {center_y}V{height}' if has_next_project else ""
+    aria = escape(f'{project["name"]}，{project["category"]}，{"".join(descriptions)}', quote=True)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="760" height="{height}" viewBox="0 0 760 {height}" role="img" aria-label="{aria}">
+{TREE_STYLE}
+  <path class="branch" d="{main_trunk} M75 0V{center_y}H106 {child_trunk}"/>
+  <circle class="node" cx="106" cy="{center_y}" r="3.5"/>
+  <rect class="background" x="107" y="4" width="651" height="{height - 8}" rx="18" stroke-width="2"/>
+  <text class="name" x="129" y="47" font-size="32" font-weight="650" letter-spacing="-0.5">{name}</text>
   {status_text}
-  <text class="name" x="35" y="108" font-size="37" font-weight="650" letter-spacing="-0.8">{name}</text>
   {arrow}
   {description_elements}
 </svg>
@@ -120,49 +144,62 @@ def card_markup(project):
     detail = " ".join(project["description"])
     status = f'，{project["status"]}' if project.get("status") else ""
     alt = escape(f'{project["name"]} · {project["category"]}{status} · {detail}', quote=True)
-    image = f'<img width="380" alt="{alt}" src="{card_path}">'
+    image = f'<img width="760" alt="{alt}" src="{card_path}">'
     if project.get("url"):
-        url = escape(project["url"], quote=True)
-        return f'<a href="{url}">{image}</a>'
+        return f'<a href="{escape(project["url"], quote=True)}">{image}</a>'
     return image
 
 
+def render_tree(groups):
+    """Keep every leaf clickable, while stacking the SVG segments as a tree."""
+    rows = []
+    for group in groups:
+        rows.append(f'<img width="760" alt="{escape(group["name"], quote=True)}" src="./assets/group-{group["id"]}.svg">')
+        rows.extend(card_markup(project) for project in group["projects"])
+    return ['<p align="center">', *("  " + row + ("<br>" if index < len(rows) - 1 else "") for index, row in enumerate(rows)), '</p>', ""]
+
+
 def render_readme(data):
-    # Fixed card width allows the browser to wrap automatically on narrow screens.
     lines = [
         '<p align="center"><picture>',
         '  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/banner-static.svg">',
         '  <img width="960" alt="项目" src="./assets/banner.svg">',
         '</picture></p>',
         "",
-    ]
-    projects = data["projects"]
-    for index in range(0, len(projects), 2):
-        lines.append('<p align="center">')
-        lines.extend("  " + card_markup(project) for project in projects[index:index + 2])
-        lines.extend(["</p>", ""])
-
-    lines.extend(["<details>", "<summary>归档仓库</summary>", ""])
-    for project in data["archived"]:
-        lines.append(f'- {project["category"]} — [{project["name"]}]({project["url"]})')
-    lines.extend([
+        *render_tree(data["groups"]),
+        "<details>",
+        "<summary>其他已归档项目</summary>",
         "",
-        "这些 fork 已归档。原项目的维护信息请参阅上游仓库。",
+        *render_tree(data["archived_groups"]),
+        "已归档的 fork 请参阅上游仓库的维护信息。",
         "",
         "</details>",
         "",
-    ])
+    ]
     return "\n".join(lines)
+
+
+def write_svg(name, svg):
+    text = "\n".join(line.rstrip() for line in svg.splitlines()) + "\n"
+    (ASSETS / name).write_text(text, encoding="utf-8")
+
+
+def render_group_assets(groups):
+    for group_index, group in enumerate(groups):
+        has_next_group = group_index < len(groups) - 1
+        write_svg(f'group-{group["id"]}.svg', group_header(group, has_next_group))
+        projects = group["projects"]
+        for project_index, project in enumerate(projects):
+            write_svg(f'{project["id"]}.svg', project_card(project, project_index < len(projects) - 1, has_next_group))
 
 
 def main():
     data = json.loads((ROOT / "projects.json").read_text(encoding="utf-8"))
     ASSETS.mkdir(exist_ok=True)
-    (ASSETS / "banner.svg").write_text(particle_banner(), encoding="utf-8")
-    (ASSETS / "banner-static.svg").write_text(particle_banner(animated=False), encoding="utf-8")
-    for project in data["projects"]:
-        svg = "\n".join(line.rstrip() for line in project_card(project).splitlines()) + "\n"
-        (ASSETS / f'{project["id"]}.svg').write_text(svg, encoding="utf-8")
+    write_svg("banner.svg", particle_banner())
+    write_svg("banner-static.svg", particle_banner(animated=False))
+    render_group_assets(data["groups"])
+    render_group_assets(data["archived_groups"])
     (ROOT / "README.md").write_text(render_readme(data), encoding="utf-8")
 
 

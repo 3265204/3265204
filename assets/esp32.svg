@@ -1,24 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="232" viewBox="0 0 760 232" role="img" aria-label="ESP32，嵌入式，ESP32 语音灯。">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="123" viewBox="0 0 760 123" role="img" aria-label="ESP32，嵌入式，ESP32 语音灯。">
+
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif; }
     .background { fill: #101b2e; stroke: #2a3b56; }
     .name { fill: #edf3ff; }
-    .category, .arrow { fill: #92b4ff; stroke: #92b4ff; }
-    .category { stroke: none; }
-    .arrow { fill: none; }
+    .branch { stroke: #496187; fill: none; stroke-width: 2; }
+    .node, .group-label { fill: #92b4ff; }
+    .arrow { stroke: #92b4ff; fill: none; }
     .description, .status { fill: #a9b9d1; }
     @media (prefers-color-scheme: light) {
-      .background { fill: #f7f9ff; stroke: #e1e8f5; }
+      .background { fill: #f7f9ff; stroke: #e0e7f1; }
       .name { fill: #202b45; }
-      .category { fill: #315fd5; }
+      .branch { stroke: #a0b6d8; }
+      .node, .group-label { fill: #315fd5; }
       .arrow { stroke: #315fd5; }
-      .description, .status { fill: #596980; }
+      .description, .status { fill: #53637c; }
     }
   </style>
-  <rect class="background" x="1" y="1" width="758" height="230" rx="25" stroke-width="2"/>
-  <text class="category" x="35" y="52" font-size="23" font-weight="600">嵌入式</text>
-  <text class="status" x="720" y="52" text-anchor="end" font-size="22">私有仓库</text>
-  <text class="name" x="35" y="108" font-size="37" font-weight="650" letter-spacing="-0.8">ESP32</text>
-  <path class="arrow" d="M695 92h21v21 M716 92l-23 23" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text class="description" x="35" y="154" font-size="26">ESP32 语音灯。</text>
+
+  <path class="branch" d=" M75 0V61.5H106 "/>
+  <circle class="node" cx="106" cy="61.5" r="3.5"/>
+  <rect class="background" x="107" y="4" width="651" height="115" rx="18" stroke-width="2"/>
+  <text class="name" x="129" y="47" font-size="32" font-weight="650" letter-spacing="-0.5">ESP32</text>
+  <text class="status" x="730" y="28" text-anchor="end" font-size="20">私有仓库</text>
+  <path class="arrow" d="M711 45h19v19 M730 45l-21 21" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="description" x="129" y="85" font-size="24">ESP32 语音灯。</text>
 </svg>
