@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="380" height="48" viewBox="0 0 380 48" role="img" aria-label="arch-dotfiles，Linux 桌面，Arch Linux + KDE Plasma 配置。">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="38" viewBox="0 0 760 38" role="img" aria-label="kde-wallpaper，Linux 桌面，壁纸轮播、Material You 取色与显示守护。">
 
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif; }
@@ -19,10 +19,10 @@
     }
   </style>
 
-  <path class="branch" d="M10 0V48 M28 0V24.0H40 M28 24.0V48"/>
-  <rect class="row" x="40" y="1" width="339" height="46" rx="7"/>
-  <text class="name" x="50" y="17" font-size="14" font-weight="600">arch-dotfiles</text>
-  <text class="description" x="50" y="34" font-size="11.5">Arch Linux + KDE Plasma 配置。</text>
-  <text class="status" x="368" y="15" text-anchor="end" font-size="10">整理中</text>
+  <path class="branch" d="M14 0V38 M42 0V19.0H57 M42 19.0V38"/>
+  <rect class="row" x="57" y="1" width="702" height="36" rx="7"/>
+  <text class="name" x="67" y="24" font-size="16" font-weight="600">kde-wallpaper</text>
+  <text class="description" x="315" y="24" font-size="13">壁纸轮播、Material You 取色与显示守护。</text>
 
+  <path class="arrow" d="M740 12h9v9 M749 12l-11 11" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
