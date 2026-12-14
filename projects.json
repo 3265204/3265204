@@ -1,6 +1,30 @@
 {
   "groups": [
     {
+      "id": "sync",
+      "name": "个人同步",
+      "projects": [
+        {
+          "id": "astrbot",
+          "name": "主动推送助手",
+          "category": "AstrBot 插件",
+          "description": [
+            "用私聊人格整理日程、邮件和设备通知并主动提醒。"
+          ],
+          "url": "https://github.com/3265204/astrbot_plugin_proactive_push"
+        },
+        {
+          "id": "sync-client",
+          "name": "个人同步客户端",
+          "category": "跨平台客户端 · 浏览器扩展",
+          "description": [
+            "在手机和电脑之间收发消息、同步通知和浏览记录。"
+          ],
+          "url": "https://github.com/3265204/personal-sync-client"
+        }
+      ]
+    },
+    {
       "id": "plugins",
       "name": "插件",
       "projects": [
@@ -14,15 +38,6 @@
           "url": "https://github.com/3265204/obsidian-inline-predict"
         },
         {
-          "id": "astrbot",
-          "name": "AstrBot Webhook Receiver",
-          "category": "插件 · AstrBot",
-          "description": [
-            "AstrBot 的 Webhook 接收插件。"
-          ],
-          "url": "https://github.com/3265204/astrbot_plugin_webhook_receiver"
-        },
-        {
           "id": "mail-notify",
           "name": "AstrBot Mail Notify",
           "category": "AstrBot 插件",
@@ -31,6 +46,21 @@
           ],
           "status": "已归档",
           "url": "https://github.com/3265204/astrbot_plugin_mail_notify"
+        }
+      ]
+    },
+    {
+      "id": "creative",
+      "name": "创作",
+      "projects": [
+        {
+          "id": "dragon-blender",
+          "name": "霜翎 · ChatGPT 龙娘白模",
+          "category": "3D 创作 · Blender",
+          "description": [
+            "110 根骨骼绑定与面部形态键的龙娘白模。"
+          ],
+          "url": "https://github.com/3265204/ChatGPT-Dragon-Blender"
         }
       ]
     },
@@ -74,21 +104,6 @@
           ],
           "status": "已归档",
           "url": "https://github.com/3265204/nuphy-linux"
-        }
-      ]
-    },
-    {
-      "id": "android",
-      "name": "Android",
-      "projects": [
-        {
-          "id": "android",
-          "name": "Android Native Explorer",
-          "category": "Android",
-          "description": [
-            "Kotlin 编写的 Android 原生文件管理器。"
-          ],
-          "url": "https://github.com/3265204/AndroidNativeExplorer"
         }
       ]
     },
